@@ -12,14 +12,17 @@
 
   * { box-sizing: border-box; margin: 0; }
 
-  html, body { min-height: 100%; }
+  html { height: 100%; }
 
   body {
     font-family: var(--font-body);
     color: var(--white);
     display: grid;
     place-items: center;
-    padding: 24px 16px;
+    place-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 48px 16px 24px;
     /* gramado listrado + luz de estádio */
     background:
       radial-gradient(ellipse 80% 50% at 50% 0%, rgba(198,255,61,.22), transparent 70%),
