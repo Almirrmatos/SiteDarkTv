@@ -57,15 +57,10 @@ body{
 .team-logo{
   width:100%;
   height:100%;
-  object-fit:contain;
-  object-position:center;
-  padding:8px;
+  object-fit:cover; /* se o escudo ficar cortado, troque por: contain */
   border-radius:50%;
   display:block;
-}
-.crest{
-  background:#fff !important;
-}
+
 }
 
 .team-name{font-size:clamp(1.05rem,2.8vw,1.5rem);font-weight:700;letter-spacing:-.01em}
