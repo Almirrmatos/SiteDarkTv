@@ -3,13 +3,13 @@ const MATCH = {
   streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', // troque pelo seu link .m3u8
   league: 'Campeonato Brasileiro · Série A',
   home: {
-    name: 'Time da Casa',
+    name: 'Flamengo',
     initials: 'TC',
     color: '#c0392b',
     logo: 'https://i.pinimg.com/originals/c7/35/71/c73571c7b3688d3464cf2b1940d462bd.jpg'
   },
   away: {
-    name: 'Time Visitante',
+    name: 'Cruzeiro',
     initials: 'TV',
     color: '#1f6feb',
     logo: 'https://i.pinimg.com/736x/24/65/e7/2465e7ea7725bfcce9954540bc6fa0e2.jpg'
