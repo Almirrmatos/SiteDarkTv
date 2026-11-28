@@ -84,3 +84,12 @@ body{
   .player,.match{border-radius:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){.live::before{animation:none}}
+
+
+.team-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
