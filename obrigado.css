@@ -46,11 +46,22 @@ body{
   margin:1.5rem 0 1.25rem;
 }
 .team{display:grid;justify-items:center;gap:.6rem;text-align:center}
+
+/* círculo do escudo */
 .crest{
   width:clamp(3.8rem,10vw,5.5rem);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
   font:700 clamp(1.2rem,3.5vw,1.8rem) Georgia,serif;color:#fff;
   border:3px solid #ffffff22;
+  overflow:hidden;
 }
+.team-logo{
+  width:100%;
+  height:100%;
+  object-fit:cover; /* se o escudo ficar cortado, troque por: contain */
+  border-radius:50%;
+  display:block;
+}
+
 .team-name{font-size:clamp(1.05rem,2.8vw,1.5rem);font-weight:700;letter-spacing:-.01em}
 .vs{color:var(--muted);font-size:1.1rem;font-weight:600}
 
@@ -84,12 +95,3 @@ body{
   .player,.match{border-radius:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){.live::before{animation:none}}
-
-
-.team-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
-}
