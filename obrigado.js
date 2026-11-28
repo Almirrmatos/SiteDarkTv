@@ -1,0 +1,52 @@
+/* ===== EDITE AQUI ===== */
+const MATCH = {
+  streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', // troque pelo seu link .m3u8
+  league: 'Campeonato Brasileiro · Série A',
+  home: { name: 'Time da Casa',  initials: 'TC', color: '#c0392b' },
+  away: { name: 'Time Visitante', initials: 'TV', color: '#1f6feb' },
+  date: 'Sábado, 28 de novembro',
+  time: '16h00 (Brasília)',
+  stadium: 'Estádio Municipal',
+  description: 'Acompanhe ao vivo a partida válida pela rodada do campeonato.'
+};
+/* ======================= */
+
+const $ = (id) => document.getElementById(id);
+
+// preenche as informações da partida
+$('league').textContent = MATCH.league;
+$('home-name').textContent = MATCH.home.name;
+$('away-name').textContent = MATCH.away.name;
+$('home-crest').textContent = MATCH.home.initials;
+$('away-crest').textContent = MATCH.away.initials;
+$('home-crest').style.background = MATCH.home.color;
+$('away-crest').style.background = MATCH.away.color;
+$('match-date').textContent = MATCH.date;
+$('match-time').textContent = MATCH.time;
+$('match-stadium').textContent = MATCH.stadium;
+$('match-desc').textContent = MATCH.description;
+document.title = MATCH.home.name + ' x ' + MATCH.away.name + ' · Ao vivo';
+
+// saudação com o nome vindo do formulário
+const nome = new URLSearchParams(location.search).get('nome');
+if (nome) $('greeting').innerHTML = 'Obrigado, <strong></strong>! Aproveite a transmissão.';
+if (nome) $('greeting').querySelector('strong').textContent = nome.split(' ')[0];
+
+// player HLS
+const video = $('video');
+const msg = $('player-msg');
+const showError = () => msg.classList.add('show');
+
+if (video.canPlayType('application/vnd.apple.mpegurl')) {
+  // Safari / iOS tocam HLS nativamente
+  video.src = MATCH.streamUrl;
+  video.addEventListener('error', showError);
+} else if (window.Hls && Hls.isSupported()) {
+  const hls = new Hls();
+  hls.loadSource(MATCH.streamUrl);
+  hls.attachMedia(video);
+  hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) showError(); });
+} else {
+  showError();
+}
+video.play().catch(() => {}); // pode ser bloqueado até o clique, normal

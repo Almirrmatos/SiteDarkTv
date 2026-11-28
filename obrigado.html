@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transmissão ao vivo</title>
+  <link rel="stylesheet" href="obrigado.css">
+</head>
+<body>
+  <main class="page">
+    <p class="greeting" id="greeting">Obrigado! Aproveite a transmissão.</p>
+
+    <section class="match" aria-labelledby="match-title">
+      <div class="match-top">
+        <span class="league" id="league">Campeonato</span>
+        <span class="live">AO VIVO</span>
+      </div>
+
+      <h1 id="match-title" class="teams">
+        <span class="team">
+          <span class="crest" id="home-crest"></span>
+          <span class="team-name" id="home-name"></span>
+        </span>
+        <span class="vs" aria-label="contra">x</span>
+        <span class="team">
+          <span class="crest" id="away-crest"></span>
+          <span class="team-name" id="away-name"></span>
+        </span>
+      </h1>
+
+      <div class="meta">
+        <span>📅 <b id="match-date"></b></span>
+        <span>🕒 <b id="match-time"></b></span>
+        <span>🏟️ <b id="match-stadium"></b></span>
+      </div>
+      <p class="desc" id="match-desc"></p>
+    </section>
+
+    <div class="player">
+      <video id="video" controls playsinline muted preload="auto"></video>
+      <div class="player-msg" id="player-msg">
+        Não foi possível carregar a transmissão agora. Tente novamente em instantes.
+      </div>
+    </div>
+
+    <a class="back" href="index.html">← Voltar ao início</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script src="obrigado.js"></script>
+</body>
+</html>
